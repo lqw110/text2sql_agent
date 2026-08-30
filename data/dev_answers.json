@@ -1,0 +1,42 @@
+{
+  "q_001": {
+    "sql": "SELECT g.Name AS Genre, SUM(il.UnitPrice * il.Quantity) AS TotalSales\nFROM Genre g\nJOIN Track t ON t.GenreId = g.GenreId\nJOIN InvoiceLine il ON il.TrackId = t.TrackId\nGROUP BY g.Name\nORDER BY TotalSales DESC\nLIMIT 5;",
+    "answer": "Rock (826.65), Latin (382.14), Metal (261.36), Alternative & Punk (241.56), TV Shows (93.53) (5 rows)"
+  },
+  "q_002": {
+    "sql": "SELECT a.Title AS AlbumTitle\nFROM Album a\nJOIN Artist ar ON a.ArtistId = ar.ArtistId\nWHERE ar.Name = 'AC/DC'\nORDER BY a.Title;",
+    "answer": "For Those About To Rock We Salute You, Let There Be Rock (2 rows)"
+  },
+  "q_003": {
+    "sql": "SELECT FirstName, LastName, Email FROM Customer WHERE Country = 'Brazil';",
+    "answer": "FirstName=Luís; LastName=Gonçalves; Email=luisg@embraer.com.br, FirstName=Eduardo; LastName=Martins; Email=eduardo@woodstock.com.br, FirstName=Alexandre; LastName=Rocha; Email=alero@uol.com.br, FirstName=Roberto; LastName=Almeida; Email=roberto.almeida@riotur.gov.br, FirstName=Fernanda; LastName=Ramos; Email=fernadaramos4@uol.com.br (5 rows)"
+  },
+  "q_004": {
+    "sql": "SELECT mt.Name AS MediaType, COUNT(t.TrackId) AS NumberOfTracks\nFROM MediaType mt\nJOIN Track t ON mt.MediaTypeId = t.MediaTypeId\nGROUP BY mt.MediaTypeId, mt.Name\nORDER BY NumberOfTracks DESC\nLIMIT 1;",
+    "answer": "MPEG audio file (3,034)"
+  },
+  "q_005": {
+    "sql": "SELECT e.FirstName || ' ' || e.LastName AS EmployeeName, COUNT(c.CustomerId) AS CustomerCount FROM Employee e JOIN Customer c ON c.SupportRepId = e.EmployeeId GROUP BY e.EmployeeId ORDER BY CustomerCount DESC LIMIT 1",
+    "answer": "Jane Peacock (21)"
+  },
+  "q_006": {
+    "sql": "SELECT p.Name AS PlaylistName, COUNT(pt.TrackId) AS TrackCount\nFROM Playlist p\nLEFT JOIN PlaylistTrack pt ON p.PlaylistId = pt.PlaylistId\nGROUP BY p.PlaylistId, p.Name\nORDER BY TrackCount DESC;",
+    "answer": "Music (3,290), Music (3,290), 90’s Music (1,477), TV Shows (213), TV Shows (213), Classical (75), Brazilian Music (39), Heavy Metal Classic (26), ... (18 rows total)"
+  },
+  "q_007": {
+    "sql": "SELECT SUM(Total) AS TotalRevenue2021 FROM Invoice WHERE strftime('%Y', InvoiceDate) = '2021';",
+    "answer": "449.46"
+  },
+  "q_008": {
+    "sql": "SELECT BillingCountry, AVG(Total) AS AverageInvoiceTotal FROM Invoice GROUP BY BillingCountry ORDER BY AverageInvoiceTotal DESC;",
+    "answer": "Chile (6.66), Ireland (6.52), Hungary (6.52), Czech Republic (6.45), Austria (6.09), Finland (5.95), Netherlands (5.80), India (5.79), ... (24 rows total)"
+  },
+  "q_009": {
+    "sql": "WITH CustomerSpending AS (\n  SELECT c.CustomerId,\n         c.FirstName || ' ' || c.LastName AS CustomerName,\n         SUM(i.Total) AS TotalSpending\n  FROM Customer c\n  JOIN Invoice i ON c.CustomerId = i.CustomerId\n  GROUP BY c.CustomerId, c.FirstName, c.LastName\n)\nSELECT CustomerName,\n       TotalSpending,\n       RANK() OVER (ORDER BY TotalSpending DESC) AS SpendingRank\nFROM CustomerSpending\nORDER BY SpendingRank\nLIMIT 5;",
+    "answer": "CustomerName=Helena Holý; TotalSpending=49.62; SpendingRank=1, CustomerName=Richard Cunningham; TotalSpending=47.62; SpendingRank=2, CustomerName=Luis Rojas; TotalSpending=46.62; SpendingRank=3, CustomerName=Ladislav Kovács; TotalSpending=45.62; SpendingRank=4, CustomerName=Hugh O'Reilly; TotalSpending=45.62; SpendingRank=4 (5 rows)"
+  },
+  "q_010": {
+    "sql": "SELECT ar.Name AS ArtistName, COUNT(DISTINCT t.GenreId) AS NumberOfGenres\nFROM Artist ar\nJOIN Album al ON ar.ArtistId = al.ArtistId\nJOIN Track t ON al.AlbumId = t.AlbumId\nGROUP BY ar.ArtistId, ar.Name\nHAVING COUNT(DISTINCT t.GenreId) > 3\nORDER BY NumberOfGenres DESC;",
+    "answer": "Iron Maiden (4)"
+  }
+}

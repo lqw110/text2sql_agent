@@ -1,0 +1,68 @@
+[
+  {
+    "id": "manual_001",
+    "question": "How many tracks are in each playlist?",
+    "tier": 0,
+    "gold_sql": "SELECT p.Name, COUNT(pt.TrackId) AS TrackCount FROM Playlist p LEFT JOIN PlaylistTrack pt ON p.PlaylistId = pt.PlaylistId GROUP BY p.Name",
+    "gold_answer": "90’s Music (1,477), Audiobooks (0), Brazilian Music (39), Classical (75), Classical 101 - Deep Cuts (25), Classical 101 - Next Steps (25), Classical 101 - The Basics (25), Grunge (15), ... (14 rows total)",
+    "expected_result": [
+      {
+        "Name": "90’s Music",
+        "TrackCount": 1477
+      },
+      {
+        "Name": "Audiobooks",
+        "TrackCount": 0
+      },
+      {
+        "Name": "Brazilian Music",
+        "TrackCount": 39
+      },
+      {
+        "Name": "Classical",
+        "TrackCount": 75
+      },
+      {
+        "Name": "Classical 101 - Deep Cuts",
+        "TrackCount": 25
+      },
+      {
+        "Name": "Classical 101 - Next Steps",
+        "TrackCount": 25
+      },
+      {
+        "Name": "Classical 101 - The Basics",
+        "TrackCount": 25
+      },
+      {
+        "Name": "Grunge",
+        "TrackCount": 15
+      },
+      {
+        "Name": "Heavy Metal Classic",
+        "TrackCount": 26
+      },
+      {
+        "Name": "Movies",
+        "TrackCount": 0
+      },
+      {
+        "Name": "Music",
+        "TrackCount": 6580
+      },
+      {
+        "Name": "Music Videos",
+        "TrackCount": 1
+      },
+      {
+        "Name": "On-The-Go 1",
+        "TrackCount": 1
+      },
+      {
+        "Name": "TV Shows",
+        "TrackCount": 426
+      }
+    ],
+    "evaluation": "sql_result_match"
+  }
+]
